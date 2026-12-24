@@ -79,6 +79,8 @@ h2{font-size:var(--text-3xl);font-weight:600}
   .site-nav ul{flex-direction:column;padding:var(--space-2)}
   .site-nav a{display:block;padding:var(--space-3);text-align:center}
 }
+/* phones: name, Call and the Menu icon share one row; the word "Menu" stays for screen readers */
+@media (max-width:29.99rem){.header-bar{gap:var(--space-2)}.header-bar>.wordmark{font-size:1.25rem}.header-call{padding-inline:.9rem}.nav-toggle{padding-inline:var(--space-2);min-width:44px;justify-content:center}.nav-toggle .nav-label{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}}
 
 /* HERO — full-bleed photo with overlay copy */
 .hero-full{position:relative;isolation:isolate;min-height:72vh;display:grid;place-items:center;text-align:center;padding-block:var(--space-9)}
@@ -197,7 +199,7 @@ figcaption{font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var
     <a class="btn btn--primary header-call" href="tel:+17155550126" data-fill-href="phone">Call</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
       <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M2 4h16M2 10h16M2 16h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      Menu
+      <span class="nav-label">Menu</span>
     </button>
   </div>
 </header>
