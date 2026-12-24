@@ -45,7 +45,13 @@
   });
 })();
 
-/* Header size cap (Gate 2 item 5). Below 48rem the header pins only while it is no taller than a
+/* Menu fit (2026-12-24). A header built as one row (T1, T3) shows its full menu only while name,
+   menu and buttons really fit on that row; otherwise html.nav-compact switches it to the phone
+   menu button. Measured, not a breakpoint: the width needed depends on the client's name, the
+   extra page's label and whether the web font loaded. Does nothing where the template already
+   shows the button, or lays its header out in two rows by design (T2, T4: a grid).
+
+   Header size cap (Gate 2 item 5). Below 48rem the header pins only while it is no taller than a
    quarter of the screen (html.pin-header). From 48rem up the templates pin it by their own CSS,
    so there the same test works the other way: html.header-unpin lets it scroll away when it
    would take more than a quarter (phone landscape, large text). See the PHONE HEADER block in
@@ -55,7 +61,23 @@
   var h = document.querySelector('.site-header');
   if (!h || !window.matchMedia) return;
   var root = document.documentElement, phone = window.matchMedia('(max-width: 47.99rem)');
+  var bar = h.querySelector('.header-bar'), btn = h.querySelector('.nav-toggle'), nav = document.getElementById('site-nav');
+  function fitMenu() {
+    if (!bar || !btn || !nav) return;
+    root.classList.remove('nav-compact');
+    if (getComputedStyle(bar).display === 'grid' || getComputedStyle(btn).display !== 'none') return;
+    bar.style.flexWrap = 'wrap'; /* let it wrap for the measurement: that is the test */
+    var first = bar.firstElementChild.getBoundingClientRect(), wraps = bar.scrollWidth > bar.clientWidth;
+    Array.prototype.forEach.call(bar.children, function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.width && r.top >= first.bottom - 1) wraps = true;
+    });
+    bar.style.flexWrap = '';
+    if (wraps) { root.classList.add('nav-compact'); return; }
+    btn.setAttribute('aria-expanded', 'false'); nav.classList.remove('is-open');
+  }
   function fit() {
+    fitMenu();
     var hh = h.offsetHeight, small = hh > 0 && hh <= window.innerHeight * 0.25;
     root.style.setProperty('--pin-h', hh + 'px');
     root.classList.remove('header-unpin');
@@ -68,4 +90,5 @@
   window.addEventListener('resize', fit);
   if (phone.addEventListener) phone.addEventListener('change', fit);
   if (window.ResizeObserver) new ResizeObserver(fit).observe(h);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();

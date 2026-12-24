@@ -58,7 +58,7 @@ h2{font-size:var(--text-3xl)}
 .wordmark{display:inline-flex;align-items:center;font-size:var(--text-xl);color:#fff;text-decoration:none;padding-block:var(--space-3);margin-right:auto;line-height:1.1}
 .wordmark::before{content:"";width:.55em;height:.55em;background:var(--color-accent);margin-right:.45em;flex:none}
 .site-nav ul{display:flex;gap:var(--space-1);list-style:none;margin:0;padding:0}
-.site-nav a{display:inline-block;padding:var(--space-2) var(--space-3);text-decoration:none;color:#DFE3E7;font-family:'Oswald',Arial,sans-serif;font-weight:500;font-size:.9375rem;letter-spacing:.09em;text-transform:uppercase;border-bottom:3px solid transparent}
+.site-nav a{display:inline-block;padding:var(--space-2);text-decoration:none;color:#DFE3E7;font-family:'Oswald',Arial,sans-serif;font-weight:500;font-size:.9375rem;letter-spacing:.05em;text-transform:uppercase;border-bottom:3px solid transparent}
 .site-nav a:hover{color:#fff}
 .site-nav a[aria-current="page"]{color:#fff;border-bottom-color:var(--color-accent)}
 .site-nav a:focus-visible,.wordmark:focus-visible,.header-phone:focus-visible{outline-color:var(--color-accent)}
@@ -69,12 +69,23 @@ h2{font-size:var(--text-3xl)}
 .nav-toggle{display:none;align-items:center;gap:var(--space-2);min-height:44px;padding:var(--space-2) var(--space-3);font:inherit;font-weight:600;color:#fff;background:none;border:1px solid #4E555C;border-radius:0;cursor:pointer}
 .nav-toggle:focus-visible{outline-color:var(--color-accent)}
 @media (max-width:55.99rem){
+  .header-bar>.wordmark{flex:1 1 min-content}
   .nav-toggle{display:inline-flex}
   .site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--t1-ink);border-bottom:1px solid #33383D;box-shadow:0 8px 16px rgb(0 0 0 / .35)}
   .site-nav.is-open{display:block}
   .site-nav ul{flex-direction:column;padding:var(--space-2)}
   .site-nav a{display:block;padding:var(--space-3)}
 }
+/* wider screens: the same menu button when the row does not fit (shared/site.js sets nav-compact) */
+/* one row from the first paint, so nothing jumps when site.js swaps the menu for the button */
+@media (min-width:56rem) and (scripting:enabled){.header-bar{flex-wrap:nowrap;white-space:nowrap}.header-bar>.wordmark{overflow:hidden}}
+.nav-compact .header-bar{flex-wrap:wrap;white-space:normal}
+.nav-compact .header-bar>.wordmark{flex:1 1 min-content;overflow:visible}
+.nav-compact .nav-toggle{display:inline-flex}
+.nav-compact .site-nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--t1-ink);border-bottom:1px solid #33383D;box-shadow:0 8px 16px rgb(0 0 0 / .35)}
+.nav-compact .site-nav.is-open{display:block}
+.nav-compact .site-nav ul{flex-direction:column;padding:var(--space-2)}
+.nav-compact .site-nav a{display:block;padding:var(--space-3)}
 
 /* HERO — huge condensed type, yellow bar, slab-shadow photo */
 .hero{display:grid;gap:var(--space-7);align-items:center}
@@ -137,9 +148,9 @@ figcaption{font-family:'Oswald',Arial,sans-serif;font-size:var(--text-sm);text-t
 /* R-34 own section rhythm (was inherited from the kit) */
 .section{padding-block:clamp(2.5rem,1rem + 3vw,3.5rem)}
 @media (max-width:47.99rem){.site-header{position:relative}}
-@media (max-width:29.99rem){.wordmark{font-size:var(--text-lg)}.header-phone{font-size:var(--text-base)}}
-/* smallest phones: one header row (wordmark, number, Menu icon) so it stays short enough to pin (Gate 2 item 5). The word "Menu" stays for screen readers. */
-@media (max-width:24rem){.header-bar{gap:var(--space-2)}.wordmark{font-size:var(--text-base)}.header-phone{font-size:.9375rem;padding-inline:.5rem}.nav-toggle{padding-inline:var(--space-2);min-width:44px;justify-content:center}.nav-toggle .nav-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}}
+/* phones: one header row (wordmark, number, Menu icon) so it stays short enough to pin (Gate 2 item 5). The word "Menu" stays for screen readers. */
+@media (max-width:35.99rem){.header-bar{gap:var(--space-2)}.wordmark{font-size:var(--text-base);letter-spacing:0}.wordmark::before{margin-right:.35em}.header-phone{font-size:1rem;padding-inline:.5rem}.nav-toggle{padding-inline:var(--space-2);min-width:44px;justify-content:center}.nav-toggle .nav-label{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}}
+@media (max-width:24rem){.wordmark{font-size:1rem}.header-phone{font-size:.9375rem;padding-inline:.4rem}}
 </style>
 <script data-goatcounter="https://keweenaw-point-builders.goatcounter.com/count" async src="../../shared/count.js"></script>
 </head>
